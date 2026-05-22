@@ -3,6 +3,7 @@ package service;
 import java.util.ArrayList;
 import java.util.List;
 
+import exception.StudentNotFoundException;
 import model.Student;
 
 public class StudentService {
@@ -24,7 +25,7 @@ public class StudentService {
 			}
 		}
 	
-		return null;
+		throw new StudentNotFoundException("Student wit id " + id + " not found");
 	
 	}
 

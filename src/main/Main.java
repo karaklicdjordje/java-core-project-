@@ -1,5 +1,6 @@
 package main;
 
+import exception.StudentNotFoundException;
 import model.Student;
 import service.StudentService;
 
@@ -19,9 +20,13 @@ public class Main {
 		System.out.println(studentService.getAllStudents());
 		
 		
-		Student found = studentService.findById(1);
+		try {
+			Student found = studentService.findById(10);
+			System.out.println(found);
+		} catch (StudentNotFoundException e) {
+			System.out.println(e.getMessage());
+		};
 		
-		System.out.println(found);
 		
 		
 		
